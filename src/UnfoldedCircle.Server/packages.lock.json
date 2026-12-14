@@ -27,12 +27,12 @@
       },
       "Theodicean.Makaretu.Dns.Multicast": {
         "type": "Direct",
-        "requested": "[0.0.24, )",
-        "resolved": "0.0.24",
-        "contentHash": "2EjzCBKfmzpcu+ezzVJg9Yrzka4o4TS4BGZJIIbCU/DNa0TYWP/b1eTnYx8VM8wiZLhheERRJ5FZGY2B8zrgEQ==",
+        "requested": "[0.0.25, )",
+        "resolved": "0.0.25",
+        "contentHash": "uuYA9pX8j+CO5gE+/DGj5u5r52rsyozyUVRTpBsTCuz38B0xpuAekKRHhLMQnic0SJ9AN27qxlU9g/X+Ecn5XQ==",
         "dependencies": {
-          "Microsoft.NET.ILLink.Tasks": "11.0.0",
-          "Theodicean.Makaretu.Dns": "0.0.24"
+          "Microsoft.NET.ILLink.Tasks": "11.0.1",
+          "Theodicean.Makaretu.Dns": "0.0.25"
         }
       },
       "Microsoft.Build.Tasks.Git": {
@@ -55,10 +55,10 @@
       },
       "Theodicean.Makaretu.Dns": {
         "type": "Transitive",
-        "resolved": "0.0.24",
-        "contentHash": "XZeZka3/9cjHFiMlu4zDhHbv+jzBdasP/bg7H4LbVmbqK0uuDO7pp56/du/zIIhldZ/w5uW6MsRSp3Zs9Ol46Q==",
+        "resolved": "0.0.25",
+        "contentHash": "ssClcWa5VynQBOOa+MKIpAZPZs1o3J5PZjQUpANcTTAEO8M/Kz85LSHbrkn+z/aVM9yEuD3iJyQQ6KdQGRw6yw==",
         "dependencies": {
-          "Microsoft.NET.ILLink.Tasks": "11.0.0"
+          "Microsoft.NET.ILLink.Tasks": "11.0.1"
         }
       },
       "Theodicean.UnfoldedCircle.Models": {
