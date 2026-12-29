@@ -27,6 +27,11 @@ public sealed record DeltaMediaPlayerStateChangedEventMessageDataAttributes : Me
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public uint? MediaPosition { get; init; }
 
+    [JsonPropertyName("media_position_updated_at")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonConverter(typeof(Rfc3339DateTimeOffsetMsConverter))]
+    public DateTimeOffset? MediaPositionUpdatedAt { get; init; }
+
     [JsonPropertyName("media_duration")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public uint? MediaDuration { get; init; }
@@ -94,6 +99,11 @@ public sealed record MediaPlayerStateChangedEventMessageDataAttributes : MediaPl
     [JsonPropertyName("media_position")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public uint? MediaPosition { get; init; }
+
+    [JsonPropertyName("media_position_updated_at")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonConverter(typeof(Rfc3339DateTimeOffsetMsConverter))]
+    public DateTimeOffset? MediaPositionUpdatedAt { get; init; }
 
     [JsonPropertyName("media_duration")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
