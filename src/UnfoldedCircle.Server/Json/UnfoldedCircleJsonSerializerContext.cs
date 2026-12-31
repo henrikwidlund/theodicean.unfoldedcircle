@@ -53,6 +53,8 @@ namespace UnfoldedCircle.Server.Json;
 [JsonSerializable(typeof(StateChangedEvent<SensorStateChangedEventMessageDataAttributes<string>>))]
 [JsonSerializable(typeof(StateChangedEvent<ClimateStateChangedEventMessageDataAttributes>))]
 [JsonSerializable(typeof(StateChangedEvent<SelectStateChangedEventMessageDataAttributes>))]
+[JsonSerializable(typeof(EntityAvailableEvent))]
+[JsonSerializable(typeof(EntityRemovedEvent))]
 [JsonSourceGenerationOptions(UseStringEnumConverter = true)]
 public sealed partial class UnfoldedCircleJsonSerializerContext : JsonSerializerContext
 {

@@ -15,6 +15,7 @@ public static class ResponsePayloadHelpers
 {
     private const string EventKind = "event";
     private const string Device = "DEVICE";
+    private const string Entity = "ENTITY";
     private const string DriverSetupChange = "driver_setup_change";
 
     private static byte[]? _createAuthResponsePayload;
@@ -343,6 +344,58 @@ public static class ResponsePayloadHelpers
             UnfoldedCircleJsonSerializerContext.Default.StateChangedEventSelectStateChangedEventMessageDataAttributes,
             suffix);
 
+    /// <summary>
+    /// Creates an <c>entity_available</c> event payload: a new entity is available, or the definition of an available entity has changed.
+    /// If the entity is configured, the Remote updates its <c>device_class</c>, <c>features</c> and <c>options</c>.
+    /// </summary>
+    /// <param name="entity">
+    /// The complete entity definition, the same as in the <c>available_entities</c> response.
+    /// The entity_id is sent as is: build it with <see cref="ValueExtensions.GetIdentifier(string, EntityType, string)"/>.
+    /// </param>
+    /// <remarks>Requires a Remote that supports the <c>webview</c> entity type. An older Remote ignores the event.</remarks>
+    public static byte[] CreateEntityAvailablePayload(
+        AvailableEntity entity) =>
+        JsonSerializer.SerializeToUtf8Bytes(new EntityAvailableEvent
+        {
+            Kind = EventKind,
+            Msg = "entity_available",
+            Cat = Entity,
+            TimeStamp = DateTime.UtcNow,
+            MsgData = entity
+        },
+            UnfoldedCircleJsonSerializerContext.Default.EntityAvailableEvent);
+
+    /// <summary>
+    /// Creates an <c>entity_removed</c> event payload: the entity is no longer available.
+    /// A configured entity is not deleted: its state becomes <c>UNAVAILABLE</c>.
+    /// </summary>
+    /// <param name="entityId">The entity_id. The type prefix and the suffix are added when missing.</param>
+    /// <param name="entityType">The <see cref="EntityType"/>.</param>
+    /// <param name="suffix">
+    /// Optional suffix to add to the identifier. Not used for <see cref="EntityType.MediaPlayer"/>.
+    /// </param>
+    /// <param name="deviceId">The device_id of the entity (optional).</param>
+    /// <remarks>Requires a Remote that supports the <c>webview</c> entity type. An older Remote ignores the event.</remarks>
+    public static byte[] CreateEntityRemovedPayload(
+        string entityId,
+        in EntityType entityType,
+        string? suffix,
+        string? deviceId) =>
+        JsonSerializer.SerializeToUtf8Bytes(new EntityRemovedEvent
+        {
+            Kind = EventKind,
+            Msg = "entity_removed",
+            Cat = Entity,
+            TimeStamp = DateTime.UtcNow,
+            MsgData = new EntityRemovedEventMessageData
+            {
+                DeviceId = deviceId,
+                EntityId = entityId.GetIdentifier(entityType, suffix),
+                EntityType = entityType
+            }
+        },
+            UnfoldedCircleJsonSerializerContext.Default.EntityRemovedEvent);
+
     private static byte[] CreateEntityStateChangedPayload<TAttributes>(
         TAttributes attributes,
         string entityId,
@@ -353,7 +406,7 @@ public static class ResponsePayloadHelpers
         {
             Kind = EventKind,
             Msg = "entity_change",
-            Cat = "ENTITY",
+            Cat = Entity,
             TimeStamp = DateTime.UtcNow,
             MsgData = new StateChangedEventMessageData<TAttributes>
             {
